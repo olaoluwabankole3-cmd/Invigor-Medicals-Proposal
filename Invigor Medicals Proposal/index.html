@@ -1,0 +1,1864 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invigor Medical Ltd. — Interactive Telehealth Enterprise Proposal</title>
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP & ScrollTrigger CDNs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+              display: ['"Space Grotesk"', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'monospace'],
+            },
+            colors: {
+              medical: {
+                dark: '#0B0F19',
+                darker: '#060810',
+                card: '#121829',
+                teal: '#00F2FE',
+                cyan: '#05F2C7',
+                purple: '#7F00FF',
+              }
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- Custom Luxury Styling -->
+    <style>
+      body {
+        background-color: #0B0F19;
+        color: #F3F4F6;
+        overflow-x: hidden;
+      }
+      
+      /* Glassmorphism Presets */
+      .glass-card {
+        background: rgba(18, 24, 41, 0.45);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(0, 242, 254, 0.08); /* faint teal border */
+        box-shadow: 0 15px 45px 0 rgba(4, 6, 12, 0.7);
+      }
+
+      .glass-card-hover:hover {
+        border-color: rgba(0, 242, 254, 0.25);
+        box-shadow: 0 0 30px rgba(0, 242, 254, 0.15);
+        transform: translateY(-4px);
+        transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* Glow / Blur effects */
+      .glow-mesh {
+        filter: blur(140px);
+        mix-blend-mode: screen;
+        pointer-events: none;
+      }
+
+      /* Dynamic custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #060810;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #1e293b;
+        border-radius: 99px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #00F2FE;
+      }
+
+      /* Range slider reset */
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #00F2FE;
+        box-shadow: 0 0 12px #00F2FE;
+        cursor: pointer;
+        transition: transform 0.1s ease;
+      }
+      input[type="range"]::-webkit-slider-thumb:hover {
+        transform: scale(1.25);
+      }
+
+      /* 3D App Mockup container specs */
+      .preserve-3d {
+        transform-style: preserve-3d;
+        perspective: 1200px;
+      }
+
+      /* Phone display shine effect */
+      .phone-shine::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -150%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(
+          to right,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 255, 255, 0.15) 50%,
+          rgba(255, 255, 255, 0) 100%
+        );
+        transform: skewX(-25deg);
+        animation: shine-loop 12s infinite linear;
+      }
+
+      @keyframes shine-loop {
+        0% { left: -150%; }
+        20% { left: 150%; }
+        100% { left: 150%; }
+      }
+
+      /* Premium mobile responsive stylesheet rules */
+      @media (max-width: 1023px) {
+        #hero-section {
+          min-height: 100vh !important;
+          height: auto !important;
+        }
+
+        .hero-pinned-wrapper {
+          position: relative !important;
+          top: auto !important;
+          left: auto !important;
+          width: 100% !important;
+          height: auto !important;
+          overflow: visible !important;
+          display: flex !important;
+          flex-direction: column !important;
+          justify-content: flex-start !important;
+          align-items: center !important;
+          padding-top: 6.5rem !important; /* to clear nav */
+          padding-bottom: 3rem !important;
+          padding-left: 1.5rem !important;
+          padding-right: 1.5rem !important;
+        }
+
+        .hero-pinned-wrapper > div:first-child {
+          display: none !important; /* Hide empty top-spacer on mobile */
+        }
+
+        .phone-container-wrapper {
+          position: relative !important;
+          bottom: auto !important;
+          transform: none !important;
+          margin-top: 2.5rem !important;
+          width: 100% !important;
+          display: flex !important;
+          justify-content: center !important;
+          z-index: 10 !important;
+        }
+
+        .phone-container {
+          margin-top: 0 !important;
+          position: relative !important;
+          bottom: auto !important;
+          transform-style: preserve-3d !important;
+        }
+
+        .phone-chassis {
+          shadow: 0 15px 35px rgba(0,0,0,0.6) !important;
+        }
+
+        .benefits-scroller-pin {
+          height: auto !important;
+          min-height: 100vh;
+          overflow: visible !important;
+          padding-top: 4rem !important;
+          padding-bottom: 4rem !important;
+        }
+        
+        .benefits-horizontal-track {
+          width: 100% !important;
+          flex-direction: column !important;
+          transform: none !important;
+          height: auto !important;
+          gap: 1.75rem !important;
+          padding-left: 0 !important;
+          padding-right: 0 !important;
+          margin-top: 2rem !important;
+        }
+
+        .horizontal-track-container {
+          height: auto !important;
+          overflow: visible !important;
+          display: block !important;
+          flex-grow: 0 !important;
+        }
+
+        /* Performance & Smoothness: hardware acceleration & scroll settings */
+        .glass-card, .phone-container, .hero-main-title, .hero-subtitle, .offset-step {
+          will-change: transform, opacity;
+        }
+        
+        #smooth-wrapper, body {
+          touch-action: pan-y;
+        }
+      }
+    </style>
+  </head>
+  <body class="preserve-3d antialiased">
+
+    <!-- Glowing Vector Meshes in BG -->
+    <div class="fixed top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-teal-500/10 glow-mesh z-0"></div>
+    <div class="fixed bottom-[-15%] right-[-10%] w-[60vw] h-[60vw] rounded-full bg-indigo-500/10 glow-mesh z-0"></div>
+    <div class="fixed top-[40%] right-[-15%] w-[45vw] h-[45vw] rounded-full bg-teal-400/5 glow-mesh z-0"></div>
+
+    <!-- Tech Grid Lines Overlay -->
+    <div class="fixed inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none z-10"></div>
+
+    <!-- Executive Status Tracker (Top Fixed Status) -->
+    <div class="fixed top-0 left-0 w-full z-50 bg-medical-darker/60 backdrop-blur-md border-b border-white/5 py-4 px-4 md:px-12 flex items-center justify-between">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-medical-teal to-medical-cyan flex items-center justify-center text-black font-semibold shadow-[0_0_20px_rgba(0,242,254,0.3)] shrink-0">
+          <i data-lucide="pill" class="w-4 h-4 sm:w-5 sm:h-5 text-medical-dark"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <span class="text-[10px] sm:text-xs font-bold font-display uppercase tracking-widest text-white truncate max-w-[140px] sm:max-w-none">Invigor Medical Ltd.</span>
+            <span class="inline-flex w-1.5 h-1.5 rounded-full bg-medical-cyan animate-pulse shrink-0"></span>
+          </div>
+          <p class="text-[8px] sm:text-[9px] font-mono text-gray-400 uppercase tracking-widest leading-none">Enterprise Pitch Deck</p>
+        </div>
+      </div>
+      
+      <!-- Interactive Nav Actions -->
+      <div class="flex items-center gap-2 sm:gap-4 text-xs font-bold uppercase tracking-widest font-mono text-gray-400">
+        <span class="hidden md:inline-flex items-center gap-1.5 bg-white/5 border border-white/10 px-3 py-1.5 rounded-full text-[10px]">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-medical-teal"></i> Confidential Briefing
+        </span>
+        <a href="#revenue-section" class="px-3 py-2 sm:px-5 sm:py-2.5 rounded-lg sm:rounded-xl bg-gradient-to-r from-medical-teal to-medical-cyan text-black font-black text-[10px] sm:text-xs uppercase tracking-wider shadow-[0_0_20px_rgba(0,242,254,0.2)] hover:shadow-[0_0_30px_rgba(3,242,199,0.4)] transition-all shrink-0">
+          Launch ROI Modeler
+        </a>
+      </div>
+    </div>
+
+    <!-- MAIN SCROLL CONTAINER -->
+    <div id="smooth-wrapper" class="relative z-20">
+      
+      <!-- ================= SECTION 1: HERO TO STORY PINNED TRANSITION ================= -->
+      <section id="hero-section" class="relative min-h-[200vh] flex flex-col items-center justify-start z-30">
+        
+        <!-- Pinned Wrapper inside section -->
+        <div class="hero-pinned-wrapper sticky top-0 left-0 w-full h-screen overflow-hidden flex flex-col justify-between py-24 px-6 md:px-12">
+          
+          <!-- Top spacing to clear nav -->
+          <div></div>
+
+          <!-- Hero & Interactive Scale text -->
+          <div class="max-w-6xl mx-auto text-center space-y-8 py-12 flex flex-col items-center relative z-20">
+            
+            <!-- Floating tag header -->
+            <div class="inline-flex items-center gap-2 bg-slate-900/80 border border-medical-teal/30 px-4 py-2 rounded-full backdrop-blur-md animate-pulse">
+              <i data-lucide="sparkles" class="w-4 h-4 text-medical-teal"></i>
+              <span class="text-[10px] font-semibold tracking-widest text-medical-teal uppercase font-mono">
+                The Next Evolution of Retail Medicine
+              </span>
+            </div>
+
+            <!-- Big core split-text title -->
+            <h1 class="hero-main-title text-4xl sm:text-6xl md:text-8xl font-black font-display tracking-tight text-white uppercase text-center select-none leading-none">
+              Frictionless <br class="hidden md:block"/>
+              <span class="bg-gradient-to-r from-medical-teal to-medical-cyan bg-clip-text text-transparent">Telehealth Onboarding</span>
+            </h1>
+
+            <p class="hero-subtitle text-gray-400 max-w-2xl text-base sm:text-xl font-light leading-relaxed">
+              Reducing drop-off rates in multi-step consultation funnels to maximize conversion. Unlock digital treatment pathways with a premium, automated healthcare workflow.
+            </p>
+          </div>
+
+          <!-- 3D Rising Mockup Container (Placed below, raises up on scroll) -->
+          <div class="phone-container-wrapper absolute inset-x-0 bottom-0 flex justify-center z-10 translate-y-[10%] transform scale-[0.8]">
+            <div class="phone-container preserve-3d" style="transform: rotateX(15deg) rotateY(-8deg) rotateZ(1deg)">
+              
+              <!-- Realistic Luxury Phone chassis base -->
+              <div class="phone-chassis relative w-[290px] h-[580px] bg-slate-950 border-[6px] border-[#1A2234] rounded-[50px] shadow-[0_50px_100px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden">
+                <div class="absolute top-[2%] left-2.5 h-16 w-1 bg-white/5 shadow-[0_0_4px_rgba(255,255,255,0.4)] rounded-full"></div>
+                <div class="absolute bottom-[2%] right-2.5 h-16 w-1 bg-white/5 shadow-[0_0_4px_rgba(255,255,255,0.4)] rounded-full mr-[-4px]"></div>
+
+                <!-- Floating speaker bar & camera notch -->
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-slate-950 rounded-b-[18px] z-50 flex items-center justify-center gap-2">
+                  <div class="w-10 h-0.5 bg-zinc-800 rounded-full"></div>
+                  <div class="w-2.5 h-2.5 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-blue-900/60 flex items-center justify-center"></div>
+                  </div>
+                </div>
+
+                <!-- Live phone app screen viewport -->
+                <div class="flex-grow pt-4 overflow-hidden relative flex flex-col justify-between p-5 bg-[#080d16] font-sans">
+                  
+                  <div class="phone-shine"></div>
+
+                  <!-- Header widgets in phone -->
+                  <div class="flex justify-between items-center pb-2 border-b border-white/5">
+                    <div class="flex items-center gap-1.5">
+                      <div class="w-6 h-6 rounded-lg bg-medical-teal/10 flex items-center justify-center border border-medical-teal/20">
+                        <i data-lucide="pill" class="w-3.5 h-3.5 text-medical-teal"></i>
+                      </div>
+                      <span class="text-[9px] font-display font-bold text-white tracking-wider">Invigor Medical</span>
+                    </div>
+                    <div class="w-5 h-5 rounded-full bg-white/5 flex items-center justify-center">
+                      <i data-lucide="bell" class="w-3 text-gray-400"></i>
+                    </div>
+                  </div>
+
+                  <!-- Phone Body Scroll Content -->
+                  <div class="flex-1 flex flex-col py-3.5 justify-center gap-4 text-left">
+                    <div>
+                      <span class="text-[8px] tracking-widest font-mono text-medical-teal uppercase bg-medical-teal/15 px-2 py-0.5 rounded border border-medical-teal/20">Active Queue</span>
+                      <h4 class="text-sm font-black text-white font-display mt-1.5">Hello, Invigor Clinical Portal</h4>
+                      <p class="text-[9px] text-gray-400">Your visual dashboard queue is fully synchronized.</p>
+                    </div>
+
+                    <!-- Interactive Scan Notification -->
+                    <div class="p-3 rounded-xl bg-slate-900 border border-medical-teal/25 shadow-lg space-y-2 relative overflow-hidden">
+                      <div class="absolute top-0 right-0 py-0.5 px-1.5 bg-medical-teal/20 border-b border-l border-medical-teal/30 rounded-bl-lg">
+                        <span class="text-[7px] font-mono font-bold text-medical-teal uppercase">Rx Received</span>
+                      </div>
+                      <span class="text-[7px] font-mono text-medical-cyan">PROTOCOL ID #77218</span>
+                      <h5 class="text-[11px] font-bold text-white leading-none mt-0.5">Semaglutide Protocol • 0.5mg/week</h5>
+                      <p class="text-[8px] text-gray-400">Requested for Morning Express Dropoff.</p>
+                      
+                      <div class="bg-black/40 rounded-lg p-1.5 flex justify-between items-center text-[8px] border border-white/5">
+                        <span class="text-gray-400">Adherence Cycle Status</span>
+                        <span class="text-medical-cyan font-bold leading-none flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-medical-cyan inline-block"></span> Perfect</span>
+                      </div>
+                    </div>
+
+                    <!-- Operational Stat progress widget -->
+                    <div class="bg-slate-900/60 border border-white/5 p-2.5 rounded-xl">
+                      <div class="flex justify-between items-center text-[7px] text-gray-400 mb-1">
+                        <span>Staff Performance Lift</span>
+                        <span class="text-white font-bold font-mono">+75% Time Saved</span>
+                      </div>
+                      <div class="w-full bg-zinc-800 h-1 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-medical-teal to-medical-cyan h-full rounded-full" style="width: 75%"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Quick Action clicky bottom tag -->
+                  <div class="mt-auto pt-2">
+                    <button class="w-full py-2 bg-gradient-to-r from-medical-teal to-medical-cyan text-black font-extrabold text-[9px] uppercase tracking-wider rounded-lg shadow-md">
+                      Approve Prescription
+                    </button>
+                    <div class="w-16 h-1 bg-zinc-800 rounded-full mx-auto mt-2"></div>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Bottom navigation trigger indicator -->
+          <div class="flex justify-between items-center border-t border-white/10 pt-4 max-w-6xl mx-auto w-full z-20 bg-medical-dark/10 backdrop-blur-sm px-4 rounded-xl">
+            <span class="text-[10px] font-mono text-gray-500 uppercase tracking-widest flex items-center gap-2">
+              <i data-lucide="info" class="w-3.5 h-3.5 text-medical-teal animate-bounce"></i> Keep Scrolling down to reveal
+            </span>
+            <span class="text-[10px] font-mono text-medical-teal uppercase tracking-widest">
+              Section 01 / 06
+            </span>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ================= SECTION 2: THE PINNED SIDE-SCROLLING BENEFITS GRID ================= -->
+      <section id="benefits-section" class="relative bg-medical-darker min-h-screen">
+        
+        <!-- Pinned Horizontal Scroller Wrapper -->
+        <div class="benefits-scroller-pin relative h-screen overflow-hidden flex flex-col justify-between py-24 select-none">
+          
+          <!-- Top spacing headers -->
+          <div class="container max-w-6xl mx-auto px-6 relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-4 shrink-0">
+            <div>
+              <span class="text-xs font-bold font-mono tracking-widest text-medical-teal uppercase bg-medical-teal/5 border border-medical-teal/20 px-3 py-1 rounded-full">
+                Value proposition
+              </span>
+              <h2 class="text-3xl md:text-5xl font-extrabold font-display text-white mt-3 tracking-tight">
+                Strategic Benefits for Holders
+              </h2>
+            </div>
+            <p class="text-gray-400 text-sm md:text-base max-w-md font-light leading-relaxed">
+              Our synchronized digital workspace shifts burden from physical assets to automated portals, preserving customer count and increasing margin.
+            </p>
+          </div>
+
+          <!-- HORIZONTAL CARDS TRACK -->
+          <div class="horizontal-track-container w-full overflow-hidden flex-grow flex items-center relative z-10 px-6 md:px-12">
+            <!-- Long moving flex bar -->
+            <div class="benefits-horizontal-track flex gap-8 items-stretch h-[380px] md:h-[420px] shrink-0" style="width: calc(300px * 3 + 240px)">
+              
+              <!-- Spacer for left grid line alignment -->
+              <div class="w-[5vw] shrink-0 hidden md:block"></div>
+
+              <!-- Benefit CARD 01 -->
+              <div class="glass-card glass-card-hover w-full max-w-md md:w-[380px] p-6 md:p-8 rounded-3xl flex flex-col justify-between shrink-0 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-medical-teal/10 to-transparent rounded-bl-3xl"></div>
+                
+                <div class="space-y-4">
+                  <div class="w-12 h-12 rounded-2xl bg-medical-teal/10 border border-medical-teal/30 flex items-center justify-center text-medical-teal group-hover:bg-medical-teal group-hover:text-black transition-all">
+                    <i data-lucide="phone-off" class="w-6 h-6"></i>
+                  </div>
+                  <div>
+                    <span class="text-[10px] font-mono text-medical-teal uppercase tracking-widest font-semibold block mb-1">Impact #1</span>
+                    <h3 class="text-xl md:text-2xl font-bold font-display text-white tracking-tight">
+                      Frictionless Intake UX
+                    </h3>
+                  </div>
+                  <p class="text-xs md:text-sm text-gray-400 leading-normal font-light">
+                    Simplify patient enrollment and reduce drop-off rates during initial medical intake. Free your team from repetitive paper checks and elevate the virtual care experience.
+                  </p>
+                </div>
+
+                <div class="border-t border-white/5 pt-4 flex justify-between items-center text-[10px] font-mono text-gray-500">
+                  <span>OPERATIONAL EASE</span>
+                  <span class="text-medical-teal font-bold">+80% Queue Drop</span>
+                </div>
+              </div>
+
+              <!-- Benefit CARD 02 -->
+              <div class="glass-card glass-card-hover w-full max-w-md md:w-[380px] p-6 md:p-8 rounded-3xl flex flex-col justify-between shrink-0 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-medical-teal/10 to-transparent rounded-bl-3xl"></div>
+                
+                <div class="space-y-4">
+                  <div class="w-12 h-12 rounded-2xl bg-medical-teal/10 border border-medical-teal/30 flex items-center justify-center text-medical-teal group-hover:bg-medical-teal group-hover:text-black transition-all">
+                    <i data-lucide="clock" class="w-6 h-6"></i>
+                  </div>
+                  <div>
+                    <span class="text-[10px] font-mono text-medical-teal uppercase tracking-widest font-semibold block mb-1">Impact #2</span>
+                    <h3 class="text-xl md:text-2xl font-bold font-display text-white tracking-tight">
+                      Discreet Telemedicine Portals
+                    </h3>
+                  </div>
+                  <p class="text-xs md:text-sm text-gray-400 leading-normal font-light">
+                    Empower patients with secure, private telemedicine portals for on-demand refills and automatic clinician prescription tracking, fitting around their lives instead of restricted store hours.
+                  </p>
+                </div>
+
+                <div class="border-t border-white/5 pt-4 flex justify-between items-center text-[10px] font-mono text-gray-500">
+                  <span>OMNICHANNEL PORTAL</span>
+                  <span class="text-medical-teal font-bold">Always Operational</span>
+                </div>
+              </div>
+
+              <!-- Benefit CARD 03 -->
+              <div class="glass-card glass-card-hover w-full max-w-md md:w-[380px] p-6 md:p-8 rounded-3xl flex flex-col justify-between shrink-0 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-medical-teal/10 to-transparent rounded-bl-3xl"></div>
+                
+                <div class="space-y-4">
+                  <div class="w-12 h-12 rounded-2xl bg-medical-teal/10 border border-medical-teal/30 flex items-center justify-center text-medical-teal group-hover:bg-medical-teal group-hover:text-black transition-all">
+                    <i data-lucide="activity" class="w-6 h-6"></i>
+                  </div>
+                  <div>
+                    <span class="text-[10px] font-mono text-medical-teal uppercase tracking-widest font-semibold block mb-1">Impact #3</span>
+                    <h3 class="text-xl md:text-2xl font-bold font-display text-white tracking-tight">
+                      Protocol Lifecycle Retention
+                    </h3>
+                  </div>
+                  <p class="text-xs md:text-sm text-gray-400 leading-normal font-light">
+                    Maximize patient lifetime value and secure treatment longevity. Programmatic alerts and automated check-ins keep patients engaged, driving consistent recurring revenue for long-term health protocols.
+                  </p>
+                </div>
+
+                <div class="border-t border-white/5 pt-4 flex justify-between items-center text-[10px] font-mono text-gray-500">
+                  <span>PATIENT LTV</span>
+                  <span class="text-medical-teal font-bold">+20% Refill Sync</span>
+                </div>
+              </div>
+
+              <!-- Extra end margin buffer -->
+              <div class="w-[10vw] shrink-0 hidden md:block"></div>
+
+            </div>
+          </div>
+
+          <!-- Bottom timeline alignment indicator -->
+          <div class="flex justify-between items-center border-t border-white/10 pt-4 max-w-6xl mx-auto w-full z-20 px-6">
+            <span class="text-[10px] font-mono text-gray-500 uppercase tracking-widest">
+              Slide cards left via scroll-wheel
+            </span>
+            <span class="text-[10px] font-mono text-medical-teal uppercase tracking-widest">
+              Section 02 / 06
+            </span>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ================= SECTION 3: THE WORKFLOW TIMELINE LINE ================= -->
+      <section id="workflow-section" class="relative py-32 bg-medical-dark flex flex-col justify-center">
+        
+        <div class="container max-w-6xl mx-auto px-6 relative z-10">
+          
+          <!-- Section Intro Title -->
+          <div class="max-w-3xl mb-24 text-left">
+            <span class="text-xs font-bold font-mono tracking-widest text-medical-teal uppercase bg-medical-teal/5 border border-medical-teal/20 px-3 py-1 rounded-full">
+              The Digital Workflow Inside Out
+            </span>
+            <h2 class="text-3xl md:text-5xl font-extrabold font-display text-white mt-4 tracking-tight leading-none">
+              How the System Verifies & Dispatches
+            </h2>
+            <p class="text-gray-400 text-sm md:text-base max-w-xl font-light leading-relaxed mt-3">
+              Observe how a direct electronic cycle bypasses physical points of friction to process prescriptions safely in mere seconds.
+            </p>
+          </div>
+
+          <!-- TIMELINE STRUCTURE -->
+          <div class="relative max-w-4xl mx-auto pl-8 md:pl-0">
+            
+            <!-- Long static backline of timeline -->
+            <div class="absolute left-[11px] md:left-1/2 top-0 bottom-0 w-0.5 bg-zinc-800 transform md:-translate-x-1/2 z-0"></div>
+            
+            <!-- GSAP Dynamic growing illuminated fill-line -->
+            <div class="absolute left-[11px] md:left-1/2 top-0 w-0.5 bg-gradient-to-b from-medical-teal via-medical-cyan to-indigo-500 transform md:-translate-x-1/2 z-10 origin-top timeline-grow-fill h-0"></div>
+
+            <!-- Workflow STEP 01 (Left alignment) -->
+            <div class="relative md:grid md:grid-cols-2 md:gap-16 items-center offset-step mb-24 md:mb-32">
+              <div class="md:text-right pr-4 mb-4 md:mb-0 space-y-3">
+                <span class="text-[10px] font-mono font-bold text-medical-teal bg-medical-teal/10 border border-medical-teal/25 px-2.5 py-1 rounded">
+                  STEP 01: DIGITAL INTAKE
+                </span>
+                <h3 class="text-xl md:text-2xl font-bold font-display text-white mt-1">Digital Medical Intake & Consultation</h3>
+                <p class="text-xs md:text-sm text-gray-400 leading-relaxed font-light">
+                  Our simplified medical history and symptom questionnaire upload takes under a minute. Direct intake pipelines remove administrative friction to expedite clinical review.
+                </p>
+              </div>
+              <div class="md:pl-4">
+                <div class="glass-card p-5 rounded-2xl relative border-l-2 border-medical-teal shadow-xl space-y-3.5 hover:border-white/10 transition-colors">
+                  <div class="flex items-center gap-2 text-xs font-mono text-gray-400">
+                    <i data-lucide="camera" class="w-4 h-4 text-medical-teal"></i>
+                    <span>SECURE MEDICAL CONSULTATION</span>
+                  </div>
+                  <!-- Camera Frame Mockup -->
+                  <div class="h-28 rounded-lg bg-medical-dark bg-[radial-gradient(#1e293b_1px,transparent_1px)] bg-[size:16px_16px] relative flex flex-col items-center justify-center overflow-hidden border border-white/5">
+                    <div class="absolute inset-4 border border-dashed border-medical-teal/30 rounded flex flex-col items-center justify-center">
+                      <span class="text-[8px] font-mono text-medical-teal uppercase tracking-widest">Awaiting Clinician Consultation</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Core timeline node node dots -->
+              <div class="absolute left-[-28px] md:left-1/2 top-1.5 md:top-1.5 transform md:-translate-x-1/2 w-4 h-4 rounded-full bg-medical-dark border-4 border-zinc-700 z-20 node-step"></div>
+            </div>
+
+            <!-- Workflow STEP 02 (Right alignment) -->
+            <div class="relative md:grid md:grid-cols-2 md:gap-16 items-center offset-step mb-24 md:mb-32">
+              <div class="md:col-start-2 md:pl-4 mb-4 md:mb-0 space-y-3">
+                <span class="text-[10px] font-mono font-bold text-medical-cyan bg-medical-cyan/10 border border-medical-cyan/25 px-2.5 py-1 rounded">
+                  STEP 02: PHYSIO SIGN-OFF
+                </span>
+                <h3 class="text-xl md:text-2xl font-bold font-display text-white mt-1">Physician Portal Sign-off</h3>
+                <p class="text-xs md:text-sm text-gray-400 leading-relaxed font-light">
+                  A licensed clinician reviews the patient intake history and provides secure dispensing authorization. Instant digital signatures and electronic validation route the approved protocol automatically.
+                </p>
+              </div>
+              <div class="md:col-start-1 md:row-start-1 md:pr-4">
+                <div class="glass-card p-5 rounded-2xl relative border-r-2 border-medical-cyan shadow-xl space-y-3 hover:border-white/10 transition-colors text-left">
+                  <div class="flex justify-between items-center text-xs font-mono text-gray-400 pb-2 border-b border-white/5">
+                    <span>STAFF INBOX STATUS</span>
+                    <span class="text-medical-cyan uppercase font-bold text-[9px]">Awaiting Sign-off</span>
+                  </div>
+                  <h4 class="text-xs font-bold font-mono text-white mt-1">Semaglutide Weight Loss Protocol</h4>
+                  <div class="grid grid-cols-2 gap-2 text-[10px] font-mono">
+                    <div class="p-1.5 rounded bg-[#101524] text-gray-400">Monthly: <strong class="text-white">$150</strong></div>
+                    <div class="p-1.5 rounded bg-[#101524] text-gray-400">Status: <strong class="text-white">Approved</strong></div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="absolute left-[-28px] md:left-1/2 top-1.5 md:top-1.5 transform md:-translate-x-1/2 w-4 h-4 rounded-full bg-medical-dark border-4 border-zinc-700 z-20 node-step"></div>
+            </div>
+
+            <!-- Workflow STEP 03 (Left alignment) -->
+            <div class="relative md:grid md:grid-cols-2 md:gap-16 items-center offset-step">
+              <div class="md:text-right pr-4 mb-4 md:mb-0 space-y-3">
+                <span class="text-[10px] font-mono font-bold text-indigo-400 bg-indigo-500/10 border border-indigo-500/25 px-2.5 py-1 rounded">
+                  STEP 03: COLD-CHAIN DELIVERY
+                </span>
+                <h3 class="text-xl md:text-2xl font-bold font-display text-white mt-1">Discreet Nationwide Shipping</h3>
+                <p class="text-xs md:text-sm text-gray-400 leading-relaxed font-light">
+                  Orders are shipped discreetly to the patient's door with live cold-chain transit tracking. Temperature-monitored packaging ensures clinical protocol stability from our pharmacy directly to their home.
+                </p>
+              </div>
+              <div class="md:pl-4">
+                <div class="glass-card p-5 rounded-2xl relative border-l-2 border-indigo-500 shadow-xl space-y-3 hover:border-white/10 transition-colors">
+                  <div class="flex items-center justify-between text-xs font-mono text-gray-400">
+                    <span class="flex items-center gap-1.5"><i data-lucide="truck" class="w-4 h-4 text-indigo-400 animate-pulse"></i> Nationwide Transit Track</span>
+                    <span class="text-[9px] text-[#00F2FE]">Arriving Tomorrow</span>
+                  </div>
+                  <div class="h-1.5 w-full bg-slate-900 rounded-full overflow-hidden">
+                    <div class="bg-gradient-to-r from-medical-teal to-indigo-500 h-full rounded-full animate-pulse" style="width: 82%"></div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="absolute left-[-28px] md:left-1/2 top-1.5 md:top-1.5 transform md:-translate-x-1/2 w-4 h-4 rounded-full bg-medical-dark border-4 border-zinc-700 z-20 node-step"></div>
+            </div>
+
+          </div>
+
+          <!-- Bottom block timeline tag indicators -->
+          <div class="flex justify-between items-center border-t border-white/10 pt-4 max-w-4xl mx-auto mt-24 w-full z-20">
+            <span class="text-[10px] font-mono text-gray-500">
+              Interactive timeline growth driven by scroll velocity
+            </span>
+            <span class="text-[10px] font-mono text-medical-teal">
+              Section 03 / 06
+            </span>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ================= SECTION 4: THE REVENUE LIFT CALCULATOR ================= -->
+      <section id="revenue-section" class="relative py-32 bg-medical-darker overflow-hidden">
+        
+        <div class="container max-w-6xl mx-auto px-6 relative z-10">
+                 <!-- Module Header Title -->
+          <div class="max-w-3xl mx-auto text-center mb-24 space-y-4">
+            <span class="text-xs font-bold font-mono tracking-widest text-medical-teal uppercase bg-medical-teal/5 border border-medical-teal/20 px-3 py-1 rounded-full">
+              Financial Validation
+            </span>
+            <h2 class="text-3xl md:text-5xl font-extrabold font-display text-white tracking-tight">
+              Model Your Telehealth ROI & Value Gain
+            </h2>
+            <p class="text-gray-400 text-sm md:text-base max-w-xl mx-auto font-light leading-relaxed">
+              Adjust our active industry benchmarks sliders below to calculate what a personalized digital system redirects direct to your bottom line inside 12 months.
+            </p>
+          </div>
+
+          <!-- ROI CALCULATOR MAIN STRUCTURE -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+            
+            <!-- Left inputs (7 cols): Slider controls + Itemized pillars -->
+            <div class="lg:col-span-7 glass-card rounded-3xl p-6 md:p-8 space-y-8 flex flex-col justify-between">
+              
+              <div class="space-y-6">
+                <h3 class="text-lg md:text-xl font-bold font-display text-white pb-3.5 border-b border-white/5 uppercase tracking-wider flex items-center gap-2">
+                  <i data-lucide="sliders" class="w-5 h-5 text-medical-teal"></i> Active Protocol Parameters
+                </h3>
+
+                <!-- Input Item 01: Patients Base -->
+                <div class="space-y-3 text-left">
+                  <div class="flex justify-between items-center">
+                    <label class="text-xs md:text-sm text-gray-300 font-bold flex items-center gap-1.5 uppercase font-mono tracking-wider">
+                      <i data-lucide="users" class="w-4 h-4 text-medical-teal"></i> Active Protocol Subscribers
+                    </label>
+                    <span class="font-mono text-sm font-bold text-medical-teal bg-medical-teal/10 px-2 py-0.5 rounded border border-medical-teal/20" id="val-patients">
+                      5,000
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    id="slider-patients"
+                    min="100"
+                    max="10000"
+                    step="50"
+                    value="5000"
+                    class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-medical-teal"
+                  />
+                  <div class="flex justify-between text-[9px] text-gray-500 font-mono">
+                    <span>100 Subscribers</span>
+                    <span>Average Scale-up (5,000)</span>
+                    <span>10,000 max</span>
+                  </div>
+                </div>
+
+                <!-- Input Item 02: Average basket cost -->
+                <div class="space-y-3 text-left">
+                  <div class="flex justify-between items-center">
+                    <label class="text-xs md:text-sm text-gray-300 font-bold flex items-center gap-1.5 uppercase font-mono tracking-wider">
+                      <i data-lucide="dollar-sign" class="w-4 h-4 text-medical-teal"></i> Avg Protocol Value / Month
+                    </label>
+                    <span class="font-mono text-sm font-bold text-medical-teal bg-medical-teal/10 px-2 py-0.5 rounded border border-medical-teal/20" id="val-basket">
+                      $150
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    id="slider-basket"
+                    min="10"
+                    max="500"
+                    step="5"
+                    value="150"
+                    class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-medical-teal"
+                  />
+                  <div class="flex justify-between text-[9px] text-gray-500 font-mono">
+                    <span>$10 base</span>
+                    <span>Average Protocol Subscription ($150)</span>
+                    <span>$500 max</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Itemized revenue lifts grid -->
+              <div class="border-t border-white/5 pt-6 text-left">
+                <span class="text-[9px] font-mono uppercase text-gray-500 tracking-widest block mb-4">Itemized Annual Bottom-Line Pillars</span>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  
+                  <!-- Card Pillar 1: compliance -->
+                  <div class="bg-slate-950/40 border border-white/5 rounded-2xl p-4 flex flex-col justify-between">
+                    <div>
+                      <div class="w-8 h-8 rounded-lg bg-medical-teal/10 flex items-center justify-center text-medical-teal mb-2">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                      </div>
+                      <span class="text-[9px] font-mono text-gray-400 block uppercase">Adherence Sync</span>
+                      <h4 class="text-xs font-bold text-white mt-0.5 leading-tight">20% Compliance Lift</h4>
+                    </div>
+                    <span class="text-sm md:text-base font-bold font-mono text-medical-teal mt-4" id="pillar-adherence">+$1,200,000 /yr</span>
+                  </div>
+
+                  <!-- Card Pillar 2: brand growth -->
+                  <div class="bg-slate-950/40 border border-white/5 rounded-2xl p-4 flex flex-col justify-between">
+                    <div>
+                      <div class="w-8 h-8 rounded-lg bg-medical-teal/10 flex items-center justify-center text-medical-teal mb-2">
+                        <i data-lucide="user-plus" class="w-4 h-4"></i>
+                      </div>
+                      <span class="text-[9px] font-mono text-gray-400 block uppercase">Convenience</span>
+                      <h4 class="text-xs font-bold text-white mt-0.5 leading-tight">15% Acquisition Lift</h4>
+                    </div>
+                    <span class="text-sm md:text-base font-bold font-mono text-medical-teal mt-4" id="pillar-convenience">+$1,350,000 /yr</span>
+                  </div>
+
+                  <!-- Card Pillar 3: OTC upsell -->
+                  <div class="bg-slate-950/40 border border-white/5 rounded-2xl p-4 flex flex-col justify-between">
+                    <div>
+                      <div class="w-8 h-8 rounded-lg bg-medical-teal/10 flex items-center justify-center text-medical-teal mb-2">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                      </div>
+                      <span class="text-[9px] font-mono text-gray-400 block uppercase">Ecosystem Hook</span>
+                      <h4 class="text-xs font-bold text-white mt-0.5 leading-tight">12% wellness attachment</h4>
+                    </div>
+                    <span class="text-sm md:text-base font-bold font-mono text-medical-teal mt-4" id="pillar-otc">+$146,880 /yr</span>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right Consolidation totals card (5 cols) -->
+            <div class="lg:col-span-5 bg-gradient-to-b from-medical-card to-[#0e1320] border border-medical-teal/20 rounded-3xl p-6 md:p-8 flex flex-col justify-between relative overflow-hidden text-left shadow-[0_15px_40px_rgba(0,242,254,0.15)]">
+              <div class="absolute top-0 right-0 w-32 h-32 bg-medical-teal/5 glow-mesh"></div>
+              
+              <div class="space-y-6 relative z-10">
+                <div class="inline-flex items-center gap-1 bg-medical-teal/10 border border-medical-teal/20 text-medical-teal font-mono text-[9px] uppercase font-bold px-2.5 py-1 rounded">
+                  <i data-lucide="trending-up" class="w-3.5 h-3.5 inline"></i> Forecast Return
+                </div>
+
+                <div>
+                  <span class="text-[10px] font-mono text-gray-500 uppercase tracking-widest block">Original baseline Portfolio</span>
+                  <span class="text-xl font-bold font-mono text-gray-400 line-through" id="orig-total">$9,000,000</span>
+                </div>
+
+                <div>
+                  <span class="text-xs font-mono text-medical-teal font-semibold tracking-widest block uppercase">Total Revenue Lift (Add-on)</span>
+                  <span class="text-4xl md:text-5xl font-black font-display font-mono text-white leading-none mt-1 tracking-tight block transition-all" id="gain-total">
+                    +$2,696,880
+                  </span>
+                  
+                  <div class="mt-2 text-[10px] font-bold text-medical-cyan flex items-center gap-1.5 bg-medical-teal/5 border border-medical-teal/10 px-3 py-1 rounded-full w-fit">
+                    <i data-lucide="activity" class="w-3.5 h-3.5 animate-pulse"></i>
+                    <span>Compound Expansion +<strong id="growth-pct">29%</strong> per annum</span>
+                  </div>
+                </div>
+
+                <!-- Custom visual comparative portfolio size block -->
+                <div class="border-t border-white/5 pt-6 space-y-4 text-xs font-mono">
+                  <div class="flex justify-between items-center text-[10px] text-gray-400">
+                    <span>Expanded Portfolio Rate</span>
+                    <strong class="text-white" id="future-total">$11,696,880 /yr</strong>
+                  </div>
+                  
+                  <div class="w-full bg-slate-950 h-3 rounded-full overflow-hidden flex border border-white/5">
+                    <div class="bg-zinc-600 h-full" id="bar-orig" style="width: 80%"></div>
+                    <div class="bg-gradient-to-r from-medical-teal to-medical-cyan h-full" id="bar-gain" style="width: 20%"></div>
+                  </div>
+                  
+                  <div class="flex justify-between text-[8px] text-gray-500">
+                    <span>Baseline Subscribers</span>
+                    <span class="text-medical-teal font-bold">Virtual Intake Lift</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Premium PDF Report Export CTA -->
+              <button id="btn-export-pdf" class="w-full py-4.5 rounded-2xl bg-gradient-to-r from-medical-teal/10 via-medical-cyan/5 to-transparent border border-medical-teal/30 hover:border-medical-teal/60 text-white hover:text-[#00F2FE] hover:shadow-[0_0_25px_rgba(0,242,254,0.15)] active:scale-[0.98] transition-all flex items-center justify-center gap-2.5 font-display font-extrabold text-xs uppercase tracking-wider cursor-pointer group mb-2">
+                <svg class="w-4 h-4 text-medical-teal group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"></path>
+                </svg>
+                <span>Export PDF Estimate</span>
+              </button>
+
+
+
+            </div>
+
+          </div>
+
+          <!-- Bottom timeline marker totals tag indicators -->
+          <div class="flex justify-between items-center border-t border-white/10 pt-4 max-w-6xl mx-auto mt-24 w-full z-20">
+            <span class="text-[10px] font-mono text-gray-500">
+              Assumes baseline chronic patient volume metrics. Customize variables to test model.
+            </span>
+            <span class="text-[10px] font-mono text-medical-teal">
+              Section 04 / 06
+            </span>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ================= SECTION 5: INTERACTIVE PROTOCOL OPTIMIZER ================= -->
+      <section id="protocols-section" class="relative py-32 bg-medical-dark border-t border-white/5 overflow-hidden z-30">
+        <div class="absolute top-0 left-1/3 w-64 h-64 bg-medical-purple/5 glow-mesh"></div>
+        <div class="container max-w-6xl mx-auto px-6 relative z-10">
+          
+          <!-- Section Header -->
+          <div class="max-w-3xl mx-auto text-center mb-20 space-y-4">
+            <span class="text-xs font-bold font-mono tracking-widest text-medical-cyan uppercase bg-medical-cyan/5 border border-medical-cyan/20 px-3 py-1 rounded-full">
+              Funnel Optimization
+            </span>
+            <h2 class="text-3xl md:text-5xl font-extrabold font-display text-white tracking-tight">
+              Optimize Custom Treatment Pathways
+            </h2>
+            <p class="text-gray-400 text-sm md:text-base max-w-xl mx-auto font-light leading-relaxed">
+              Explore how Invigor's frictionless intake system dynamically adapts to your core premium treatment protocols, reducing churn and maximizing checkout volume.
+            </p>
+          </div>
+
+          <!-- Interactive Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Left Side: Protocol Tabs (4 cols) -->
+            <div class="lg:col-span-4 space-y-3">
+              <button onclick="switchProtocol('semaglutide')" id="btn-proto-semaglutide" class="w-full text-left p-5 rounded-2xl border bg-medical-card/40 border-medical-teal/40 shadow-[0_0_15px_rgba(0,242,254,0.05)] transition-all flex items-center justify-between group cursor-pointer">
+                <div class="flex items-center gap-4">
+                  <div class="w-10 h-10 rounded-xl bg-medical-teal/10 flex items-center justify-center text-medical-teal font-bold border border-medical-teal/25 group-hover:bg-medical-teal group-hover:text-black transition-all">
+                    <i data-lucide="scale" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-bold text-white uppercase font-display leading-none">Weight Loss</h4>
+                    <span class="text-[9px] font-mono text-gray-500 uppercase tracking-widest mt-1 block">Semaglutide / Tirzepatide</span>
+                  </div>
+                </div>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-medical-teal"></i>
+              </button>
+
+              <button onclick="switchProtocol('longevity')" id="btn-proto-longevity" class="w-full text-left p-5 rounded-2xl border bg-medical-card/40 border-white/5 hover:border-medical-teal/30 hover:bg-medical-card/60 transition-all flex items-center justify-between group cursor-pointer">
+                <div class="flex items-center gap-4">
+                  <div class="w-10 h-10 rounded-xl bg-medical-cyan/10 flex items-center justify-center text-medical-cyan font-bold border border-medical-cyan/25 group-hover:bg-medical-cyan group-hover:text-black transition-all">
+                    <i data-lucide="zap" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-bold text-white uppercase font-display leading-none">Longevity & Energy</h4>
+                    <span class="text-[9px] font-mono text-gray-500 uppercase tracking-widest mt-1 block">NAD+ / Glutathione</span>
+                  </div>
+                </div>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-gray-600 group-hover:text-medical-cyan transition-colors"></i>
+              </button>
+
+              <button onclick="switchProtocol('hormone')" id="btn-proto-hormone" class="w-full text-left p-5 rounded-2xl border bg-medical-card/40 border-white/5 hover:border-medical-teal/30 hover:bg-medical-card/60 transition-all flex items-center justify-between group cursor-pointer">
+                <div class="flex items-center gap-4">
+                  <div class="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 font-bold border border-indigo-500/25 group-hover:bg-indigo-500 group-hover:text-black transition-all">
+                    <i data-lucide="heart" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-bold text-white uppercase font-display leading-none">Men's HRT</h4>
+                    <span class="text-[9px] font-mono text-gray-500 uppercase tracking-widest mt-1 block">Testosterone Protocols</span>
+                  </div>
+                </div>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-gray-600 group-hover:text-indigo-400 transition-colors"></i>
+              </button>
+            </div>
+
+            <!-- Right Side: Protocol Live Spec Showcase (8 cols) -->
+            <div class="lg:col-span-8 bg-gradient-to-b from-medical-card to-[#0e1320] border border-white/5 rounded-3xl p-6 md:p-8 relative overflow-hidden text-left min-h-[440px] flex flex-col justify-between">
+              <!-- Glow Mesh inside showcase -->
+              <div class="absolute top-0 right-0 w-48 h-48 bg-medical-teal/5 glow-mesh"></div>
+              
+              <!-- Showcase content -->
+              <div id="protocol-showcase-container" class="space-y-6 relative z-10 transition-all duration-300">
+                <!-- Header with Title & Stats -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/5">
+                  <div>
+                    <span id="proto-badge" class="text-[9px] font-mono text-medical-teal bg-medical-teal/10 border border-medical-teal/20 px-2.5 py-0.5 rounded uppercase font-bold tracking-wider">High Volume Protocol</span>
+                    <h3 id="proto-title" class="text-2xl md:text-3xl font-bold font-display text-white mt-2">Weight Loss (Semaglutide)</h3>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="bg-slate-900 border border-white/5 rounded-xl px-4 py-2.5 text-center min-w-[100px]">
+                      <span class="text-[8px] font-mono text-gray-500 block uppercase">Est. Conversion</span>
+                      <strong id="proto-conv" class="text-sm font-mono font-bold text-medical-cyan">+42% Increase</strong>
+                    </div>
+                    <div class="bg-slate-900 border border-white/5 rounded-xl px-4 py-2.5 text-center min-w-[100px]">
+                      <span class="text-[8px] font-mono text-gray-500 block uppercase">Average Ticket</span>
+                      <strong id="proto-ticket" class="text-sm font-mono font-bold text-white">$150 - $290 /mo</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Split Details (Intake Churn vs. Solution) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                  <!-- Problem Churn Block -->
+                  <div class="space-y-3 p-4 rounded-2xl bg-red-500/5 border border-red-500/10 text-left">
+                    <div class="flex items-center gap-2 text-red-400 font-mono text-[10px] font-bold uppercase tracking-wider">
+                      <i data-lucide="alert-triangle" class="w-4 h-4 text-red-400"></i> Legacy Friction Point
+                    </div>
+                    <p id="proto-problem" class="text-xs text-gray-400 font-light leading-relaxed">
+                      Patients dropped out during extensive 40-question general medical history grids that weren't specific to semaglutide. Required mailing physical checkups.
+                    </p>
+                  </div>
+
+                  <!-- Invigor Solution Block -->
+                  <div class="space-y-3 p-4 rounded-2xl bg-medical-cyan/5 border border-medical-cyan/10 text-left">
+                    <div class="flex items-center gap-2 text-medical-cyan font-mono text-[10px] font-bold uppercase tracking-wider">
+                      <i data-lucide="check-circle" class="w-4 h-4 text-medical-cyan"></i> Interactive Solution
+                    </div>
+                    <p id="proto-solution" class="text-xs text-gray-300 font-light leading-relaxed">
+                      Smart branching triage questionnaire reduces fields by 60%. Integrates synchronous telehealth clinician validation for immediate digital sign-off and same-day dispatch.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Funnel Visual representation -->
+                <div class="pt-4 space-y-3 text-left">
+                  <h4 class="text-[10px] font-mono text-gray-500 uppercase tracking-widest">Optimized Onboarding Funnel Progress</h4>
+                  <div class="grid grid-cols-3 gap-2 text-center text-[10px] font-mono">
+                    <div class="p-3 rounded-xl bg-slate-900/80 border border-white/5">
+                      <span class="text-gray-500 block">01. Smart Triage</span>
+                      <strong class="text-white font-bold block mt-1">1.2 Minutes</strong>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-900/80 border border-white/5">
+                      <span class="text-gray-500 block">02. Physician Sync</span>
+                      <strong class="text-medical-teal font-bold block mt-1">&lt; 3 Hours</strong>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-900/80 border border-white/5">
+                      <span class="text-medical-cyan font-bold block mt-1">24-Hr Express</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Integration disclaimer -->
+              <div class="border-t border-white/5 pt-4 mt-6 flex flex-col sm:flex-row justify-between items-center text-[10px] text-gray-500 gap-2 relative z-10">
+                <span>Fully compliant under state-specific compounding regulations.</span>
+                <span class="font-mono text-medical-teal" id="proto-tag">Active Retention Factor: 88%</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Section Footer Indicator -->
+          <div class="flex justify-between items-center border-t border-white/10 pt-4 mt-24 w-full z-20">
+            <span class="text-[10px] font-mono text-gray-500">
+              Interactive protocol selection triggers state changes on the showcase board.
+            </span>
+            <span class="text-[10px] font-mono text-medical-teal">
+              Section 05 / 06
+            </span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================= SECTION 6: FAQ & COMPLIANCE STAKEHOLDER DEEP DIVE ================= -->
+      <section id="faq-section" class="relative py-32 bg-medical-darker overflow-hidden border-t border-white/5 z-30">
+        <div class="absolute bottom-0 right-1/4 w-72 h-72 bg-medical-teal/5 glow-mesh"></div>
+        <div class="container max-w-4xl mx-auto px-6 relative z-10">
+          
+          <!-- Section Header -->
+          <div class="text-center mb-20 space-y-4">
+            <span class="text-xs font-bold font-mono tracking-widest text-medical-teal uppercase bg-medical-teal/5 border border-medical-teal/20 px-3 py-1 rounded-full">
+              Trust & Verification
+            </span>
+            <h2 class="text-3xl md:text-5xl font-extrabold font-display text-white tracking-tight">
+              Security, Compliance & FAQ
+            </h2>
+            <p class="text-gray-400 text-sm md:text-base max-w-xl mx-auto font-light leading-relaxed">
+              Transparent answers on security, clinician sign-offs, and custom platform integrations for stakeholders.
+            </p>
+          </div>
+
+          <!-- Interactive Accordion List -->
+          <div class="space-y-4 text-left">
+            
+            <!-- Accordion Item 1 -->
+            <div class="glass-card rounded-2xl border border-white/5 overflow-hidden transition-all duration-300">
+              <button onclick="toggleAccordion(1)" class="w-full text-left p-6 flex justify-between items-center text-white hover:text-medical-teal transition-colors focus:outline-none cursor-pointer group">
+                <span class="font-display font-bold text-sm md:text-base pr-4">Is the digital intake portal HIPAA and SOC2 compliant?</span>
+                <span class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-white/10 group-hover:border-medical-teal/30 transition-colors">
+                  <i data-lucide="plus" id="faq-icon-1" class="w-4 h-4 text-gray-400 group-hover:text-medical-teal transition-transform duration-300"></i>
+                </span>
+              </button>
+              <div id="faq-ans-1" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out" style="max-height: 0px">
+                <div class="p-6 pt-0 text-xs md:text-sm text-gray-400 font-light leading-relaxed border-t border-white/5 bg-black/10">
+                  Yes, absolutely. The digital intake platform utilizes bank-grade AES-256 encryption for both data-at-rest and data-in-transit. It features an automated audit logging system, multi-factor authentication for physician portals, and fully complies with all federal HIPAA rules and state telemedicine security constraints.
+                </div>
+              </div>
+            </div>
+
+            <!-- Accordion Item 2 -->
+            <div class="glass-card rounded-2xl border border-white/5 overflow-hidden transition-all duration-300">
+              <button onclick="toggleAccordion(2)" class="w-full text-left p-6 flex justify-between items-center text-white hover:text-medical-teal transition-colors focus:outline-none cursor-pointer group">
+                <span class="font-display font-bold text-sm md:text-base pr-4">Can this system hook into standard Pharmacy Management Systems (PMS)?</span>
+                <span class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-white/10 group-hover:border-medical-teal/30 transition-colors">
+                  <i data-lucide="plus" id="faq-icon-2" class="w-4 h-4 text-gray-400 group-hover:text-medical-teal transition-transform duration-300"></i>
+                </span>
+              </button>
+              <div id="faq-ans-2" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out" style="max-height: 0px">
+                <div class="p-6 pt-0 text-xs md:text-sm text-gray-400 font-light leading-relaxed border-t border-white/5 bg-black/10">
+                  Yes, we designed our core web infrastructure to play nicely with legacy PMS networks. Utilizing HL7 and customized REST adapters, it securely relays approvals and queue updates directly into standard PMS queues (e.g. McKesson, PioneerRx, Liberty systems) without introducing any system-wide downtime.
+                </div>
+              </div>
+            </div>
+
+            <!-- Accordion Item 3 -->
+            <div class="glass-card rounded-2xl border border-white/5 overflow-hidden transition-all duration-300">
+              <button onclick="toggleAccordion(3)" class="w-full text-left p-6 flex justify-between items-center text-white hover:text-medical-teal transition-colors focus:outline-none cursor-pointer group">
+                <span class="font-display font-bold text-sm md:text-base pr-4">What is the onboarding ramp-up timeframe?</span>
+                <span class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-white/10 group-hover:border-medical-teal/30 transition-colors">
+                  <i data-lucide="plus" id="faq-icon-3" class="w-4 h-4 text-gray-400 group-hover:text-medical-teal transition-transform duration-300"></i>
+                </span>
+              </button>
+              <div id="faq-ans-3" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out" style="max-height: 0px">
+                <div class="p-6 pt-0 text-xs md:text-sm text-gray-400 font-light leading-relaxed border-t border-white/5 bg-black/10">
+                  Our standard onboarding ramp takes 45 to 60 days. This includes portal branding, questionnaire logic tailoring to fit your particular clinical guidelines, secure database setups, physician network hookups, and staff training modules.
+                </div>
+              </div>
+            </div>
+
+            <!-- Accordion Item 4 -->
+            <div class="glass-card rounded-2xl border border-white/5 overflow-hidden transition-all duration-300">
+              <button onclick="toggleAccordion(4)" class="w-full text-left p-6 flex justify-between items-center text-white hover:text-medical-teal transition-colors focus:outline-none cursor-pointer group">
+                <span class="font-display font-bold text-sm md:text-base pr-4">HIPAA & HITRUST Compliance Vault</span>
+                <span class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-white/10 group-hover:border-medical-teal/30 transition-colors">
+                  <i data-lucide="plus" id="faq-icon-4" class="w-4 h-4 text-gray-400 group-hover:text-medical-teal transition-transform duration-300"></i>
+                </span>
+              </button>
+              <div id="faq-ans-4" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out" style="max-height: 0px">
+                <div class="p-6 pt-0 text-xs md:text-sm text-gray-400 font-light leading-relaxed border-t border-white/5 bg-black/10">
+                  The custom funnel architecture is built to mirror strict HIPAA-compliant data routing. All medical intake data, photo uploads, and ID verifications bypass standard server logs and pipe directly into encrypted, secure clinical endpoints using AES-256 encryption.
+                </div>
+              </div>
+            </div>
+
+            <!-- Accordion Item 5 -->
+            <div class="glass-card rounded-2xl border border-white/5 overflow-hidden transition-all duration-300">
+              <button onclick="toggleAccordion(5)" class="w-full text-left p-6 flex justify-between items-center text-white hover:text-medical-teal transition-colors focus:outline-none cursor-pointer group">
+                <span class="font-display font-bold text-sm md:text-base pr-4">LegitScript & Merchant-Ready Architecture</span>
+                <span class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-white/10 group-hover:border-medical-teal/30 transition-colors">
+                  <i data-lucide="plus" id="faq-icon-5" class="w-4 h-4 text-gray-400 group-hover:text-medical-teal transition-transform duration-300"></i>
+                </span>
+              </button>
+              <div id="faq-ans-5" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out" style="max-height: 0px">
+                <div class="p-6 pt-0 text-xs md:text-sm text-gray-400 font-light leading-relaxed border-t border-white/5 bg-black/10">
+                  Telehealth advertising requires strict merchant compliance. Our UX framework structures medical disclaimer placements and patient explicit-consent checkboxes exactly according to LegitScript merchant onboarding criteria, eliminating ad-account suspension risks.
+                </div>
+              </div>
+            </div>
+
+            <!-- Accordion Item 6 -->
+            <div class="glass-card rounded-2xl border border-white/5 overflow-hidden transition-all duration-300">
+              <button onclick="toggleAccordion(6)" class="w-full text-left p-6 flex justify-between items-center text-white hover:text-medical-teal transition-colors focus:outline-none cursor-pointer group">
+                <span class="font-display font-bold text-sm md:text-base pr-4">Legacy EHR / Telehealth API Bridge (FAQ)</span>
+                <span class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-white/10 group-hover:border-medical-teal/30 transition-colors">
+                  <i data-lucide="plus" id="faq-icon-6" class="w-4 h-4 text-gray-400 group-hover:text-medical-teal transition-transform duration-300"></i>
+                </span>
+              </button>
+              <div id="faq-ans-6" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out" style="max-height: 0px">
+                <div class="p-6 pt-0 text-xs md:text-sm text-gray-400 font-light leading-relaxed border-t border-white/5 bg-black/10 space-y-2">
+                  <p class="font-semibold text-white">How does this frontend layout map into our existing clinical operations?</p>
+                  <p>The responsive frontend forms are built to map natively to standard Telehealth APIs (such as Beluga Health, OpenLoop, or custom custom-built EHRs). Data fields route clean JSON payloads without requiring any modifications to your core medical background logic.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Section Footer Indicator -->
+          <div class="flex justify-between items-center border-t border-white/10 pt-4 mt-24 w-full z-20">
+            <span class="text-[10px] font-mono text-gray-500">
+              Select questions to read secure compliance guidelines.
+            </span>
+            <span class="text-[10px] font-mono text-medical-teal">
+              Section 06 / 06
+            </span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================= FUTURISTIC FINAL DEPLOY EXECUTIVE FOOTER ================= -->
+      <footer class="bg-medical-darker border-t border-white/10 py-16 text-left relative overflow-hidden z-30">
+        <div class="absolute bottom-0 left-1/4 w-40 h-40 bg-indigo-500/5 glow-mesh"></div>
+        
+        <div class="container max-w-6xl mx-auto px-6 relative z-10 space-y-12">
+          
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+            
+            <div class="md:col-span-6 space-y-4">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-medical-teal/10 flex items-center justify-center text-medical-teal border border-medical-teal/20">
+                  <i data-lucide="pill" class="w-4.5 h-4.5 text-medical-teal animate-spin-slow"></i>
+                </div>
+                <h3 class="text-sm font-extrabold font-display uppercase tracking-widest text-white">Invigor Medical Ltd.</h3>
+              </div>
+              <p class="text-xs text-gray-400 font-light leading-relaxed max-w-xs">
+                Empowering digital telehealth and longevity providers to scale patient onboarding and consultation conversions securely via responsive digital application pipelines.
+              </p>
+              <div class="inline-flex items-center gap-1.5 text-[9px] font-mono text-medical-teal tracking-wider uppercase bg-medical-teal/5 px-2.5 py-1 rounded border border-medical-teal/15">
+                <i data-lucide="shadow-check" class="w-3.5 h-3.5"></i> HIPAA Compliant Infrastructure Blueprint
+              </div>
+            </div>
+
+            <div class="md:col-span-6 space-y-3 font-light text-xs text-gray-500 md:text-right text-left">
+              <h4 class="text-[10px] font-bold font-mono tracking-widest text-gray-400 uppercase">Strategic Attributions</h4>
+              <p class="leading-relaxed leading-normal max-w-md md:ml-auto">
+                All adherence rate expansions adhere strictly to peer-review healthcare compliance documentation. Integrations bridge legacy PMS APIs without active downtime.
+              </p>
+            </div>
+
+          </div>
+
+          <!-- Bottom bar coordinates licenses -->
+          <div class="mt-8 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-[11px] text-gray-500 gap-4">
+            <span>© 2026 Invigor Medical Ltd. Full diagnostic demo build served on premium container.</span>
+            <div class="flex items-center gap-4 text-[10px] font-mono">
+              <span class="hover:text-medical-teal cursor-pointer">Security Ledger</span>
+              <span class="hover:text-medical-teal cursor-pointer">PMS Bridge API</span>
+            </div>
+          </div>
+
+        </div>
+      </footer>
+
+    </div>
+
+    <!-- GSAP / SCROLLTRIGGER DYNAMIC ENGINE INITIALIZATION -->
+    <script>
+      // Initialize Lucide Vector Icons
+      lucide.createIcons();
+
+      // Register ScrollTrigger GSAP Plugin
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Normalize scroll on touch devices to prevent mobile browser address bar layout jumps
+      ScrollTrigger.normalizeScroll(true);
+
+      // Gentle, continuous floating / bobbing animation for the phone chassis (gives physical depth)
+      gsap.to(".phone-chassis", {
+        y: -10,
+        yoyo: true,
+        repeat: -1,
+        ease: "sine.inOut",
+        duration: 3.5
+      });
+
+      // ================= GSK MATCHMEDIA FOR PREMIUM MOBILE VS DESKTOP EXPERIENCE =================
+      let mm = gsap.matchMedia();
+      const horizontalTrack = document.querySelector(".benefits-horizontal-track");
+
+      // DESKTOP INTERLINKING AND SIDE-SCROLLING (>= 1024px wide)
+      mm.add("(min-width: 1024px)", () => {
+        // Hero Split Reveal
+        const heroTimeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: "#hero-section",
+            start: "top top",
+            end: "bottom top",
+            scrub: 1.2,
+            pin: true,
+            invalidateOnRefresh: true
+          }
+        });
+
+        heroTimeline.to(".hero-main-title", {
+          scale: 1.8,
+          y: -100,
+          opacity: 0,
+          ease: "power2.out"
+        }, 0);
+
+        heroTimeline.to(".hero-subtitle", {
+          scale: 0.85,
+          y: -80,
+          opacity: 0,
+          ease: "power2.out"
+        }, 0);
+
+        heroTimeline.fromTo(".phone-container", {
+          y: "25%",
+          scale: 0.85,
+          rotateX: "22deg",
+          rotateY: "-15deg",
+          rotateZ: "2deg"
+        }, {
+          y: "-15%",
+          scale: 1.22,
+          rotateX: "4deg",
+          rotateY: "-1deg",
+          rotateZ: "0deg",
+          ease: "power2.out"
+        }, 0);
+
+        // Section 2 Horizontal Pin Scrolling
+        gsap.to(".benefits-horizontal-track", {
+          x: () => {
+            const trackWidth = horizontalTrack.scrollWidth;
+            const viewportWidth = window.innerWidth;
+            return -(trackWidth - viewportWidth + 60);
+          },
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#benefits-section",
+            pin: ".benefits-scroller-pin",
+            start: "top top",
+            end: () => `+=${horizontalTrack.scrollWidth - window.innerWidth + 300}`,
+            scrub: 1,
+            invalidateOnRefresh: true
+          }
+        });
+      });
+
+      // MOBILE NATURAL SCROLL AND FADE-UPS (< 1024px wide)
+      mm.add("(max-width: 1023px)", () => {
+        // Pure page-load high-performance entrance animations (Absolutely no scroll-hijacking/locking)
+        gsap.fromTo(".hero-main-title", {
+          opacity: 0,
+          y: 35,
+          scale: 0.96
+        }, {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.8,
+          ease: "power2.out"
+        });
+
+        gsap.fromTo(".hero-subtitle", {
+          opacity: 0,
+          y: 20
+        }, {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          delay: 0.15,
+          ease: "power2.out"
+        });
+
+        gsap.fromTo(".phone-container", {
+          opacity: 0,
+          y: 50,
+          scale: 0.72,
+          rotateX: "18deg",
+          rotateY: "-15deg",
+          rotateZ: "2deg"
+        }, {
+          opacity: 1,
+          y: 0,
+          scale: 0.85,
+          rotateX: "12deg",
+          rotateY: "-8deg",
+          rotateZ: "1deg",
+          duration: 1.2,
+          delay: 0.3,
+          ease: "power3.out"
+        });
+
+        // Responsive, buttery-smooth 3D scroll-driven spin/tilt on mobile (no input-pinning/hijack!)
+        gsap.fromTo(".phone-container", {
+          rotateY: "-15deg",
+          rotateX: "18deg",
+          rotateZ: "1deg"
+        }, {
+          rotateY: "30deg",
+          rotateX: "4deg",
+          rotateZ: "-3deg",
+          scrollTrigger: {
+            trigger: "#hero-section",
+            start: "top top",
+            end: "bottom top",
+            scrub: 1.2,
+            invalidateOnRefresh: true
+          }
+        });
+
+        // Section 2 Staggered Vertical Fade-Ups on Mobile (No slide lock, fully touch fluid!)
+        const mobileCards = gsap.utils.toArray(".benefits-horizontal-track .glass-card");
+        mobileCards.forEach((card, idx) => {
+          gsap.fromTo(card, {
+            opacity: 0,
+            y: 40,
+            scale: 0.96
+          }, {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.6,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 85%",
+              toggleActions: "play none none reverse"
+            }
+          });
+        });
+      });
+
+
+      // ================= SECTION 3: VERTICAL WORKFLOW LINE GROWTH =================
+      gsap.fromTo(".timeline-grow-fill", {
+        height: "0%"
+      }, {
+        height: "100%",
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#workflow-section",
+          start: "top 60%",
+          end: "bottom 75%",
+          scrub: 0.5
+        }
+      });
+
+      // Staggered node entry highlight logic
+      const nodeSteps = document.querySelectorAll(".node-step");
+      nodeSteps.forEach((node, idx) => {
+        gsap.fromTo(node, {
+          backgroundColor: "#0B0F19",
+          borderColor: "#4B5563"
+        }, {
+          backgroundColor: "#00F2FE",
+          borderColor: "#05F2C7",
+          boxShadow: "0 0 16px #00F2FE",
+          scrollTrigger: {
+            trigger: node,
+            start: "top 55%",
+            toggleActions: "play none none reverse",
+          }
+        });
+      });
+
+      // Staggered workflow cards text fade logic
+      const staggerCards = document.querySelectorAll(".offset-step");
+      staggerCards.forEach((card, idx) => {
+        gsap.fromTo(card, {
+          opacity: 0.4,
+          y: 40
+        }, {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          scrollTrigger: {
+            trigger: card,
+            start: "top 75%",
+            toggleActions: "play none none reverse"
+          }
+        });
+      });
+
+
+      // ================= SECTION 4: REAL-TIME FINANCIAL ROI MODELER =================
+      const pSlider = document.getElementById("slider-patients");
+      const bSlider = document.getElementById("slider-basket");
+
+      const pValDisplay = document.getElementById("val-patients");
+      const bValDisplay = document.getElementById("val-basket");
+
+      const oBaseDisplay = document.getElementById("orig-total");
+      const gTotalDisplay = document.getElementById("gain-total");
+      const fTotalDisplay = document.getElementById("future-total");
+      const gPctDisplay = document.getElementById("growth-pct");
+
+      const pAdherence = document.getElementById("pillar-adherence");
+      const pConvenience = document.getElementById("pillar-convenience");
+      const pOtc = document.getElementById("pillar-otc");
+
+      const bOrig = document.getElementById("bar-orig");
+      const bGain = document.getElementById("bar-gain");
+
+      // Math configurations aligned with data.ts standards
+      const ADHERENCE_LIFT = 0.20;
+      const CONVENIENCE_LIFT = 0.15;
+      const OTC_ATTACH_RATE = 0.12;
+      const OTC_VAL = 18;
+
+      // State object keeping current animated stats representation
+      const currentValues = {
+        patients: 5000,
+        basket: 150,
+        adLiftAnnual: 0,
+        convLiftAnnual: 0,
+        otcLiftAnnual: 0,
+        baselineAnnual: 0,
+        totalLiftAnnual: 0,
+        totalFutureAnnual: 0,
+        growthPctComp: 0
+      };
+
+      // Keep track of the active animation so we can kill or override it
+      let activeTween = null;
+
+      function formatUSD(amount) {
+        return new Intl.NumberFormat('en-US', {
+          style: 'currency',
+          currency: 'USD',
+          maximumFractionDigits: 0
+        }).format(amount);
+      }
+
+      function updateDOM() {
+        // Displays
+        pValDisplay.innerText = Math.round(currentValues.patients).toLocaleString() + " subscribers";
+        bValDisplay.innerText = formatUSD(Math.round(currentValues.basket)) + " / mo";
+
+        // Pillars
+        pAdherence.innerText = "+" + formatUSD(Math.round(currentValues.adLiftAnnual)) + " /yr";
+        pConvenience.innerText = "+" + formatUSD(Math.round(currentValues.convLiftAnnual)) + " /yr";
+        pOtc.innerText = "+" + formatUSD(Math.round(currentValues.otcLiftAnnual)) + " /yr";
+
+        // Totals
+        oBaseDisplay.innerText = formatUSD(Math.round(currentValues.baselineAnnual));
+        fTotalDisplay.innerText = formatUSD(Math.round(currentValues.totalFutureAnnual)) + " /yr";
+        
+        // Split-Text numeric counter animation for main gain total (glowing box)
+        gTotalDisplay.innerText = "+" + formatUSD(Math.round(currentValues.totalLiftAnnual));
+        gPctDisplay.innerText = Math.round(currentValues.growthPctComp) + "%";
+
+        // Comparative portfolio bar resizing
+        if (currentValues.totalFutureAnnual > 0) {
+          const shareBaseline = (currentValues.baselineAnnual / currentValues.totalFutureAnnual) * 100;
+          const shareGain = 100 - shareBaseline;
+
+          bOrig.style.width = shareBaseline + "%";
+          bGain.style.width = shareGain + "%";
+        }
+      }
+
+      function recalculateFinancials(immediate = false) {
+        const targetPatients = parseInt(pSlider.value);
+        const targetBasket = parseInt(bSlider.value);
+
+        // target baseline math
+        const targetBaselineMonthly = targetPatients * targetBasket;
+        const targetBaselineAnnual = targetBaselineMonthly * 12;
+
+        // Pillars targets
+        const targetAdLiftAnnual = targetBaselineAnnual * ADHERENCE_LIFT;
+        const targetConvLiftAnnual = (targetPatients * CONVENIENCE_LIFT) * targetBasket * 12;
+        const targetActivePostPatients = targetPatients * (1 + CONVENIENCE_LIFT);
+        const targetOtcLiftAnnual = targetActivePostPatients * OTC_ATTACH_RATE * OTC_VAL * 12;
+
+        const targetTotalLiftAnnual = targetAdLiftAnnual + targetConvLiftAnnual + targetOtcLiftAnnual;
+        const targetTotalFutureAnnual = targetBaselineAnnual + targetTotalLiftAnnual;
+        const targetGrowthPctComp = (targetBaselineAnnual > 0) ? (targetTotalLiftAnnual / targetBaselineAnnual) * 100 : 0;
+
+        if (immediate) {
+          currentValues.patients = targetPatients;
+          currentValues.basket = targetBasket;
+          currentValues.adLiftAnnual = targetAdLiftAnnual;
+          currentValues.convLiftAnnual = targetConvLiftAnnual;
+          currentValues.otcLiftAnnual = targetOtcLiftAnnual;
+          currentValues.baselineAnnual = targetBaselineAnnual;
+          currentValues.totalLiftAnnual = targetTotalLiftAnnual;
+          currentValues.totalFutureAnnual = targetTotalFutureAnnual;
+          currentValues.growthPctComp = targetGrowthPctComp;
+          updateDOM();
+        } else {
+          // Kill previous animation to avoid conflict
+          if (activeTween) {
+            activeTween.kill();
+          }
+
+          // Animate current values to target values over 0.5s for beautiful lagless feedback
+          activeTween = gsap.to(currentValues, {
+            patients: targetPatients,
+            basket: targetBasket,
+            adLiftAnnual: targetAdLiftAnnual,
+            convLiftAnnual: targetConvLiftAnnual,
+            otcLiftAnnual: targetOtcLiftAnnual,
+            baselineAnnual: targetBaselineAnnual,
+            totalLiftAnnual: targetTotalLiftAnnual,
+            totalFutureAnnual: targetTotalFutureAnnual,
+            growthPctComp: targetGrowthPctComp,
+            duration: 0.5,
+            ease: "power2.out",
+            onUpdate: updateDOM
+          });
+        }
+      }
+
+      // Bind slide visual actions
+      pSlider.addEventListener("input", () => recalculateFinancials(false));
+      bSlider.addEventListener("input", () => recalculateFinancials(false));
+
+      // Run initially on load with immediate placement for perfect layout rendering
+      recalculateFinancials(true);
+
+      // Bind Export PDF CTA
+      const exportPdfBtn = document.getElementById("btn-export-pdf");
+      if (exportPdfBtn) {
+        exportPdfBtn.addEventListener("click", () => {
+          try {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({
+              orientation: "portrait",
+              unit: "mm",
+              format: "a4"
+            });
+
+            // Frame / border
+            doc.setDrawColor(20, 30, 45);
+            doc.setLineWidth(0.6);
+            doc.rect(8, 8, 194, 281);
+
+            // Header banner background
+            doc.setFillColor(11, 15, 25);
+            doc.rect(8, 8, 194, 42, "F");
+
+            // Header title & branding
+            doc.setTextColor(0, 242, 254);
+            doc.setFont("Helvetica", "bold");
+            doc.setFontSize(21);
+            doc.text("INVIGOR MEDICAL LTD.", 16, 22);
+
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(11);
+            doc.setFont("Helvetica", "normal");
+            doc.text("Interactive Telehealth Enterprise Proposal — Executive Forecast", 16, 29);
+
+            doc.setTextColor(150, 150, 150);
+            doc.setFontSize(8.5);
+            doc.text("Generated: " + new Date().toLocaleDateString() + " | Confidential Briefing", 16, 36);
+
+            // Dynamic Badge "ROI FORECAST"
+            doc.setFillColor(5, 242, 199);
+            doc.rect(148, 16, 42, 8, "F");
+            doc.setTextColor(11, 15, 25);
+            doc.setFont("Helvetica", "bold");
+            doc.setFontSize(8.5);
+            doc.text("FORECAST REPORT", 152, 21.5);
+
+            // Section 1: Active Patient Parameters
+            doc.setTextColor(11, 15, 25);
+            doc.setFontSize(13);
+            doc.setFont("Helvetica", "bold");
+            doc.text("1. Operational Parameters & Baseline Run Rate", 16, 62);
+
+            // Divider line
+            doc.setDrawColor(220, 225, 230);
+            doc.setLineWidth(0.3);
+            doc.line(16, 65, 190, 65);
+
+            // Inputs Cards/Metrics
+            doc.setFillColor(242, 246, 249);
+            doc.rect(16, 70, 83, 26, "F");
+            doc.rect(107, 70, 83, 26, "F");
+
+            doc.setTextColor(100, 110, 120);
+            doc.setFontSize(7.5);
+            doc.setFont("Helvetica", "bold");
+            doc.text("ACTIVE PROTOCOL SUBSCRIBERS", 21, 75);
+            doc.text("AVG MONTHLY PROTOCOL VALUE", 112, 75);
+
+            doc.setTextColor(11, 15, 25);
+            doc.setFontSize(13);
+            doc.setFont("Helvetica", "bold");
+            doc.text(Math.round(currentValues.patients).toLocaleString() + " Subscribers", 21, 84);
+            doc.text(formatUSD(Math.round(currentValues.basket)) + " / mo", 112, 84);
+
+            doc.setTextColor(130, 135, 140);
+            doc.setFontSize(7.5);
+            doc.setFont("Helvetica", "italic");
+            doc.text("Operational baseline subscriber parameter", 21, 91);
+            doc.text("Average subscriber protocol cost", 112, 91);
+
+            // Baseline Run Rate
+            doc.setFillColor(246, 248, 250);
+            doc.rect(16, 101, 174, 10, "F");
+            doc.setTextColor(11, 15, 25);
+            doc.setFontSize(9.5);
+            doc.setFont("Helvetica", "bold");
+            doc.text("BASELINE ANNUAL RUN RATE (CURRENT):", 21, 107.5);
+            doc.setTextColor(200, 50, 50); // Red comparison legacy baseline
+            doc.text(formatUSD(Math.round(currentValues.baselineAnnual)) + " / yr", 145, 107.5);
+
+            // Section 2: Projections
+            doc.setTextColor(11, 15, 25);
+            doc.setFontSize(13);
+            doc.setFont("Helvetica", "bold");
+            doc.text("2. Itemized Annual Bottom-Line Expansions", 16, 124);
+            doc.line(16, 127, 190, 127);
+
+            // Pillar 1 Card
+            doc.setFillColor(242, 246, 249);
+            doc.rect(16, 132, 174, 17, "F");
+            doc.setTextColor(11, 15, 25);
+            doc.setFontSize(9);
+            doc.setFont("Helvetica", "bold");
+            doc.text("Protocol Adherence Sync (+20% Compliance Boost)", 21, 138);
+            doc.setTextColor(0, 160, 130);
+            doc.text("+" + formatUSD(Math.round(currentValues.adLiftAnnual)) + " / yr", 145, 138);
+            doc.setTextColor(90, 100, 110);
+            doc.setFontSize(7.5);
+            doc.setFont("Helvetica", "normal");
+            doc.text("Automated compliance alerts, medication synchronization, and refill calendar tracking.", 21, 144);
+
+            // Pillar 2 Card
+            doc.setFillColor(242, 246, 249);
+            doc.rect(16, 153, 174, 17, "F");
+            doc.setTextColor(11, 15, 25);
+            doc.setFontSize(9);
+            doc.setFont("Helvetica", "bold");
+            doc.text("Patient Acquisition Onboarding (+15% Convenience Expansion)", 21, 159);
+            doc.setTextColor(0, 160, 130);
+            doc.text("+" + formatUSD(Math.round(currentValues.convLiftAnnual)) + " / yr", 145, 159);
+            doc.setTextColor(90, 100, 110);
+            doc.setFontSize(7.5);
+            doc.setFont("Helvetica", "normal");
+            doc.text("App-driven local digital prescription onboarding and fast companion delivery pathways.", 21, 165);
+
+            // Pillar 3 Card
+            doc.setFillColor(242, 246, 249);
+            doc.rect(16, 174, 174, 17, "F");
+            doc.setTextColor(11, 15, 25);
+            doc.setFontSize(9);
+            doc.setFont("Helvetica", "bold");
+            doc.text("Ecosystem Longevity Add-ons (12% Treatment Attachment Rate)", 21, 180);
+            doc.setTextColor(0, 160, 130);
+            doc.text("+" + formatUSD(Math.round(currentValues.otcLiftAnnual)) + " / yr", 145, 180);
+            doc.setTextColor(90, 100, 110);
+            doc.setFontSize(7.5);
+            doc.setFont("Helvetica", "normal");
+            doc.text("Promotes wellness, longevity additions, and custom attachments dynamically.", 21, 186);
+
+            // Section 3: Summary Projections
+            doc.setTextColor(11, 15, 25);
+            doc.setFontSize(13);
+            doc.setFont("Helvetica", "bold");
+            doc.text("3. Financial ROI Forecast Executive Summary", 16, 203);
+            doc.line(16, 206, 190, 206);
+
+            // Grand Summary Box
+            doc.setFillColor(11, 15, 25);
+            doc.rect(16, 211, 174, 45, "F");
+
+            doc.setTextColor(5, 242, 199);
+            doc.setFontSize(7.5);
+            doc.setFont("Helvetica", "bold");
+            doc.text("PROJECTED ADDITIONAL REVENUE (ANNUAL LIFT)", 22, 220);
+
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(24);
+            doc.setFont("Helvetica", "bold");
+            doc.text("+" + formatUSD(Math.round(currentValues.totalLiftAnnual)) + " / yr", 22, 232);
+
+            doc.setTextColor(170, 180, 190);
+            doc.setFontSize(8.5);
+            doc.setFont("Helvetica", "normal");
+            doc.text("Legacy Run Rate: " + formatUSD(Math.round(currentValues.baselineAnnual)) + "   |   Expanded Annual Portfolio: " + formatUSD(Math.round(currentValues.totalFutureAnnual)), 22, 241);
+            doc.text("Calculated growth factor: +" + Math.round(currentValues.growthPctComp) + "% Net Income Increase", 22, 246);
+
+            // Percentage Badge
+            doc.setFillColor(0, 242, 254);
+            doc.rect(144, 219, 38, 20, "F");
+            doc.setTextColor(11, 15, 25);
+            doc.setFontSize(10.5);
+            doc.setFont("Helvetica", "bold");
+            doc.text("+" + Math.round(currentValues.growthPctComp) + "% GAIN", 148, 229);
+            doc.setFontSize(6.5);
+            doc.setFont("Helvetica", "normal");
+            doc.text("Compound LTV Lift", 148, 235);
+
+            // Footer / Compliance Note
+            doc.setTextColor(120, 125, 130);
+            doc.setFontSize(7);
+            doc.setFont("Helvetica", "normal");
+            doc.text("Confidential Strategic Advisory Document. Calculations are simulated based on industry standard compounding & compliance lift rates.", 16, 267);
+            doc.text("Seamless integration over PMS with zero operational risk, downtime, or business impact.", 16, 271);
+            doc.text("Proposed system deployment roadmap: 45 - 60 Days absolute completion. Designed for Invigor Medical Ltd stakeholders.", 16, 275);
+
+            // Download trigger
+            doc.save("Invigor_Medical_ROI_Forecast.pdf");
+          } catch (e) {
+            console.error("PDF generation failed:", e);
+          }
+        });
+      }
+
+      // ================= SECTION 5: PROTOCOL SWITCHER LOGIC =================
+      const protocolsData = {
+        semaglutide: {
+          badge: "High Volume Protocol",
+          title: "Weight Loss (Semaglutide)",
+          conv: "+42% Increase",
+          ticket: "$150 - $290 /mo",
+          problem: "Patients dropped out during extensive 40-question general medical history grids that weren't specific to semaglutide. Required mailing physical checkups.",
+          solution: "Smart branching triage questionnaire reduces fields by 60%. Integrates synchronous telehealth clinician validation for immediate digital sign-off and same-day dispatch.",
+          tag: "Active Retention Factor: 88%",
+          btnId: "btn-proto-semaglutide"
+        },
+        longevity: {
+          badge: "Premium Wellness Protocol",
+          title: "Longevity & Cellular Energy (NAD+)",
+          conv: "+55% Conversion",
+          ticket: "$190 - $350 /mo",
+          problem: "Complex reconstitution procedures and unclear injection timing protocols led to patient confusion, high checkout abandonment, and support call overload.",
+          solution: "Direct, step-by-step instructional interactive pathways in-app. Features live video onboarding matching and custom automated cold-chain parcel tracking alerts.",
+          tag: "Active Retention Factor: 91%",
+          btnId: "btn-proto-longevity"
+        },
+        hormone: {
+          badge: "Clinical Continuity Protocol",
+          title: "Men's HRT (Testosterone)",
+          conv: "+34% Compliance",
+          ticket: "$120 - $220 /mo",
+          problem: "Strict controlled-substance regulatory compliance checks caused prolonged onboarding approval delays, inducing patients to seek alternative localized providers.",
+          solution: "Digital identity confirmation, automated lab integration matching, and high-security compliance workflows. Real-time physician portal guarantees legal 24-hr approvals.",
+          tag: "Active Retention Factor: 94%",
+          btnId: "btn-proto-hormone"
+        }
+      };
+
+      window.switchProtocol = function(protoName) {
+        const container = document.getElementById("protocol-showcase-container");
+        if (!container) return;
+
+        // Animate exit
+        gsap.to(container, {
+          opacity: 0,
+          y: 10,
+          duration: 0.25,
+          onComplete: () => {
+            const data = protocolsData[protoName];
+            if (!data) return;
+
+            // Update DOM fields
+            document.getElementById("proto-badge").innerText = data.badge;
+            document.getElementById("proto-title").innerText = data.title;
+            document.getElementById("proto-conv").innerText = data.conv;
+            document.getElementById("proto-ticket").innerText = data.ticket;
+            document.getElementById("proto-problem").innerText = data.problem;
+            document.getElementById("proto-solution").innerText = data.solution;
+            document.getElementById("proto-tag").innerText = data.tag;
+
+            // Update active buttons styling
+            const btnIds = ["btn-proto-semaglutide", "btn-proto-longevity", "btn-proto-hormone"];
+            btnIds.forEach(id => {
+              const btn = document.getElementById(id);
+              if (!btn) return;
+              if (id === data.btnId) {
+                // Active style
+                btn.classList.add("border-medical-teal/40", "shadow-[0_0_15px_rgba(0,242,254,0.05)]");
+                btn.classList.remove("border-white/5");
+                const icon = btn.querySelector("i[data-lucide='chevron-right']");
+                if (icon) {
+                  icon.classList.add("text-medical-teal");
+                  icon.classList.remove("text-gray-600");
+                }
+              } else {
+                // Inactive style
+                btn.classList.remove("border-medical-teal/40", "shadow-[0_0_15px_rgba(0,242,254,0.05)]");
+                btn.classList.add("border-white/5");
+                const icon = btn.querySelector("i[data-lucide='chevron-right']");
+                if (icon) {
+                  icon.classList.remove("text-medical-teal");
+                  icon.classList.add("text-gray-600");
+                }
+              }
+            });
+
+            // Re-trigger icon updates if needed
+            lucide.createIcons();
+
+            // Animate entry
+            gsap.to(container, {
+              opacity: 1,
+              y: 0,
+              duration: 0.35,
+              ease: "power2.out"
+            });
+          }
+        });
+      };
+
+      // ================= SECTION 6: ACCORDION TOGGLE LOGIC =================
+      window.toggleAccordion = function(faqId) {
+        const content = document.getElementById("faq-ans-" + faqId);
+        const icon = document.getElementById("faq-icon-" + faqId);
+        if (!content || !icon) return;
+
+        const allFaqs = [1, 2, 3, 4, 5, 6];
+        allFaqs.forEach(id => {
+          if (id === faqId) {
+            // Toggle active one
+            if (content.style.maxHeight && content.style.maxHeight !== "0px") {
+              // Close
+              gsap.to(content, { maxHeight: 0, duration: 0.3, ease: "power2.out" });
+              gsap.to(icon, { rotation: 0, duration: 0.3, ease: "power2.out" });
+              icon.setAttribute("data-lucide", "plus");
+            } else {
+              // Open
+              content.style.display = "block"; // safety
+              // Get actual height
+              content.style.maxHeight = "none";
+              const targetHeight = content.offsetHeight;
+              content.style.maxHeight = "0px";
+              
+              gsap.to(content, { maxHeight: targetHeight, duration: 0.35, ease: "power2.out" });
+              gsap.to(icon, { rotation: 45, duration: 0.35, ease: "power2.out" });
+              icon.setAttribute("data-lucide", "plus"); // Lucide plus rotated 45 degrees becomes X/close icon
+            }
+          } else {
+            // Close other ones
+            const otherContent = document.getElementById("faq-ans-" + id);
+            const otherIcon = document.getElementById("faq-icon-" + id);
+            if (otherContent && otherIcon) {
+              gsap.to(otherContent, { maxHeight: 0, duration: 0.3, ease: "power2.out" });
+              gsap.to(otherIcon, { rotation: 0, duration: 0.3, ease: "power2.out" });
+            }
+          }
+        });
+        
+        setTimeout(() => lucide.createIcons(), 50);
+      };
+
+    </script>
+  </body>
+</html>
